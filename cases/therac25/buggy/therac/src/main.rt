@@ -1,0 +1,15 @@
+//! Therac-25 (1985-87), the Set-Up Test's `Class3` flag, as a model after Leveson and Turner (1993).
+//! Each pass incremented a one-byte flag instead of setting it. On every 256th pass it wrapped to 0,
+//! and 0 meant "skip the upper collimator check".
+#![total]
+
+/// One pass of the Set-Up Test. A nonzero `Class3` forces the collimator check.
+pub fn set_up_test_pass(class3: u8) -> u8
+    ensures { result ≢ 0 }
+{
+    class3 + 1
+}
+
+fn main() -> u8 {
+    set_up_test_pass(0)
+}

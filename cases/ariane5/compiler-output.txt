@@ -1,0 +1,6 @@
+error: `pack_horizontal_bias` has goals that its tactic doesn't prove
+ --> sri/src/main.rt:6:1
+  |
+6 | pub fn pack_horizontal_bias(bh: f64) -> i16 {
+  | ^
+    goal cast-result, line 7 : (converted exactly (floats (plain_float binary64)) (int_sort i16) args.bh).Defined

@@ -1,0 +1,7 @@
+error: `unescape_arg` has goals that its tactic doesn't prove
+  --> sudoers/src/main.rt:15:1
+   |
+15 | pub fn unescape_arg(arg: &[u8], user_args: &mut [u8], start: usize) -> usize
+   | ^
+    given copy : unescape_arg-copy → Type κ
+    goal copy-preserved, line 22 : unescape_arg.copy { this-call = this-call; args = args; arg = args.arg; user_args = { old = set copy.user_args copy.to element-arg-2.value; new = args.user_args.new; }; start = args.start; from = from.result; to = to.result; user_args-initial = args.user_args; from-initial = 0; to-initial = args.start; target = target; }

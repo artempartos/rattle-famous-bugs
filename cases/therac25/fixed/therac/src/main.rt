@@ -1,0 +1,14 @@
+//! Therac-25 (1985-87), the Set-Up Test's `Class3` flag, as a model after Leveson and Turner (1993).
+//! The manufacturer's fix: set the flag to a fixed nonzero value on each pass, instead of incrementing it.
+#![total]
+
+/// One pass of the Set-Up Test. A nonzero `Class3` forces the collimator check.
+pub fn set_up_test_pass(_class3: u8) -> u8
+    ensures { result ≢ 0 }
+{
+    1
+}
+
+fn main() -> u8 {
+    set_up_test_pass(0)
+}

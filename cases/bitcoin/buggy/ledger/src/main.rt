@@ -1,0 +1,23 @@
+//! Bitcoin's value overflow (CVE-2010-5139, block 74638), as a model of `GetValueOut` in main.h at 4bd188c4.
+//! Each output was checked for being negative, but not the sum: two outputs of 92 billion BTC
+//! wrapped to -0.00997538 BTC, and the transaction passed the "inputs cover outputs" check.
+
+/// The sum of a transaction's outputs, in satoshi.
+pub fn get_value_out(vout: &[i64]) -> Option<i64> {
+    let mut n_value_out: i64 = 0;
+    for &n_value in vout {
+        if n_value < 0 {
+            return None;
+        }
+        n_value_out += n_value;
+    }
+    Some(n_value_out)
+}
+
+fn main() -> u8 {
+    let vout = [50_000_000, 1_000_000];
+    match get_value_out(&vout) {
+        Some(_) => 0,
+        None => 1,
+    }
+}

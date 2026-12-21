@@ -1,0 +1,42 @@
+//! Apple's "goto fail" (CVE-2014-1266), as a model of Security-55471.14: the stray `goto fail;` is gone.
+//! SHA-1 and RSA are toy stand-ins; the control flow is Apple's.
+
+/// One step of the hash. It can't fail here, but the caller checks it as Apple's code does.
+pub fn sha1_update(state: &mut u64, block: u64) -> i32
+    ensures hashed { state.new ≡ bit_xor state.old block }
+    ensures ok { result ≡ pos 0 }
+{
+    *state = *state ^ block;
+    0
+}
+
+/// Returns 0 only for a signature that the key made over this digest.
+pub fn ssl_raw_verify(key: u64, digest: u64, signature: u64) -> i32
+    ensures { result ≡ pos 0 → signature ≡ specs.sign key digest }
+{
+    if signature == key ^ digest { 0 } else { -9809 }
+}
+
+/// Returns 0 only if the server signed these parameters.
+pub fn ssl_verify_signed_server_key_exchange(
+    key: u64, client_random: u64, server_random: u64, signed_params: u64, signature: u64,
+) -> i32
+    ensures { result ≡ pos 0 → signature ≡ specs.sign key (specs.sha1 client_random server_random signed_params) }
+{
+    let mut hash: u64 = 0;
+    let mut err: i32 = 0;
+    'fail: {
+        err = sha1_update(&mut hash, client_random);
+        if err != 0 { break 'fail; }
+        err = sha1_update(&mut hash, server_random);
+        if err != 0 { break 'fail; }
+        err = sha1_update(&mut hash, signed_params);
+        if err != 0 { break 'fail; }
+        err = ssl_raw_verify(key, hash, signature);
+    }
+    err
+}
+
+fn main() -> u8 {
+    if ssl_verify_signed_server_key_exchange(7, 1, 2, 3, 0) == 0 { 0 } else { 1 }
+}

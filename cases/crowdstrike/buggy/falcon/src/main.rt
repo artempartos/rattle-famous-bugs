@@ -1,0 +1,17 @@
+//! CrowdStrike Falcon, 19 July 2024, as a model after CrowdStrike's root cause analysis.
+//! The sensor gave the Content Interpreter 20 input values; Channel File 291's template type
+//! defined 21 fields, and a new template instance compared against the 21st.
+#![total]
+
+pub const INPUTS: usize = 20;
+
+/// Reads the input that a template's criterion names. `field` comes from the channel file.
+pub fn criterion_input(inputs: &[u64; INPUTS], field: usize) -> u64 {
+    inputs[field]
+}
+
+fn main() -> u8 {
+    let inputs = [0; INPUTS];
+    let _ = criterion_input(&inputs, 0);
+    0
+}

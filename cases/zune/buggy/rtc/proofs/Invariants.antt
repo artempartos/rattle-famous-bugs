@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.rtc.crate.given use convert_days-given
+from RattleGenerated.Prelude use ◌*◌, ◌+◌, ◌-◌, ◌≤◌
+
+abbrev pub convert_days {𝓁} : convert_days-given {𝓁, _}
+convert_days = record {
+  loop-days = λ now. (1980 ≤ now.year) × (365 * (now.year - 1980) + now.days ≤ now.total_days);
+  loop-days-measure = λ now. now.days;
+}

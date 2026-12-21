@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.sudoers.crate.given use unescape_arg-given
+from RattleGenerated.Prelude use length, ◌+◌, ◌<◌, ◌≡◌, ◌≤◌
+
+abbrev pub unescape_arg {𝓁} : unescape_arg-given {𝓁, _}
+unescape_arg = record {
+  copy = λ now.
+    (now.from < length now.arg.now)
+    × (now.to ≤ now.start + now.from)
+    × (length now.user_args.old ≡ length now.args.user_args.old);
+}

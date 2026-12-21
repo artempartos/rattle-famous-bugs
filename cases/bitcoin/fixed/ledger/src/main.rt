@@ -1,0 +1,28 @@
+//! Bitcoin's value overflow (CVE-2010-5139), as a model of the fix in commit d4c6b90 (15 August 2010):
+//! no output, and no running total, may exceed the 21 million BTC that can ever exist.
+
+pub const COIN: i64 = 100_000_000;
+pub const MAX_MONEY: i64 = 2_100_000_000_000_000;
+
+/// The sum of a transaction's outputs, in satoshi.
+pub fn get_value_out(vout: &[i64]) -> Option<i64> {
+    let mut n_value_out: i64 = 0;
+    for &n_value in vout {
+        if n_value < 0 || n_value > MAX_MONEY {
+            return None;
+        }
+        n_value_out += n_value;
+        if n_value_out > MAX_MONEY {
+            return None;
+        }
+    }
+    Some(n_value_out)
+}
+
+fn main() -> u8 {
+    let vout = [50_000_000, 1_000_000];
+    match get_value_out(&vout) {
+        Some(_) => 0,
+        None => 1,
+    }
+}

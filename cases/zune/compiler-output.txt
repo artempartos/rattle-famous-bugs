@@ -1,0 +1,8 @@
+error: `convert_days` has goals that its tactic doesn't prove
+  --> rtc/src/main.rt:13:1
+   |
+13 | pub fn convert_days(total_days: u32) -> (u32, u32) {
+   | ^
+    given loop-days : convert_days-loop-days → Type κ
+    given loop-days-measure : convert_days-loop-days-measure → ℕ
+    goal loop-days-smaller, line 16 : (convert_days.loop-days-measure { args = { total_days = args.total_days; }; days = if-is_leap_year.days; year = if-is_leap_year.year; }) < (convert_days.loop-days-measure { args = { total_days = args.total_days; }; days = loop-days.days; year = loop-days.year; })

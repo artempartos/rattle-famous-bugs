@@ -1,0 +1,9 @@
+error: `ssl_verify_signed_server_key_exchange` has goals that its tactic doesn't prove
+  --> secure/src/main.rt:23:1
+   |
+23 | pub fn ssl_verify_signed_server_key_exchange(
+   | ^
+    goal returns, line 40 : ⟦result ≡ pos 0 → signature ≡ specs.sign key (specs.sha1 client_random server_random signed_params)⟧ where key = args.key, client_random = args.client_random, server_random = args.server_random, signed_params = args.signed_params, signature = args.signature, result = fail.err
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `std.Path.◌≡◌ known.args.signature (Rattle.secure.specs.sign known.args.key (Rattle.secure.specs.sha1 known.args.client_random known.args.server_random known.args.signed_params))`
+      -- at `Prim.Native.Nat.bit_xor known.args.key (Prim.Native.Nat.bit_xor (Prim.Native.Nat.bit_xor (Prim.Native.Nat.bit_xor 0 known.args.client_random) known.args.server_random) known.args.signed_params)`

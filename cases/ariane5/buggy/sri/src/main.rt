@@ -1,0 +1,13 @@
+//! Ariane 5 flight 501 (4 June 1996), as a model after the Inquiry Board's report.
+//! The SRI converted the horizontal bias BH from a 64-bit float to a 16-bit signed integer, unprotected,
+//! because the value was believed to be physically limited. On Ariane 5's trajectory it was not.
+
+/// Packs the horizontal bias for the flight computer.
+pub fn pack_horizontal_bias(bh: f64) -> i16 {
+    bh as i16
+}
+
+fn main() -> u8 {
+    let _ = pack_horizontal_bias(1.5);
+    0
+}

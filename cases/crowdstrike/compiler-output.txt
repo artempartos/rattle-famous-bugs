@@ -1,0 +1,6 @@
+error: `criterion_input` has goals that its tactic doesn't prove
+ --> falcon/src/main.rt:9:1
+  |
+9 | pub fn criterion_input(inputs: &[u64; INPUTS], field: usize) -> u64 {
+  | ^
+    goal in_bounds-inputs, line 10 : args.field < 20

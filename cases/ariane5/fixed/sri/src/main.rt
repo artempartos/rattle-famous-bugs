@@ -1,0 +1,15 @@
+//! Ariane 5 flight 501, as a model of the Board's recommendation R3: never stop sending best-effort data.
+//! A float-to-integer `as` in Rattle needs a proof that the value is whole and fits. The alternative is to
+//! ask for clamping by name, so that the choice shows in the code and in its review.
+
+use core::num::casts::FloatCast;
+
+/// Packs the horizontal bias for the flight computer, clamped to the 16-bit range.
+pub fn pack_horizontal_bias(bh: f64) -> i16 {
+    FloatCast::<i16>::cast(bh)
+}
+
+fn main() -> u8 {
+    let _ = pack_horizontal_bias(1.5);
+    0
+}

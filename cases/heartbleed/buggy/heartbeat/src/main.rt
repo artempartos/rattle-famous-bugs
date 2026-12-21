@@ -1,0 +1,33 @@
+//! Heartbleed (CVE-2014-0160): OpenSSL 1.0.1f's `tls1_process_heartbeat`, as a model.
+//! The peer says how long its payload is, and the reply copies that many bytes back,
+//! without checking that the record holds them. The random padding is left out.
+#![total]
+
+pub const TLS1_HB_REQUEST: u8 = 1;
+pub const TLS1_HB_RESPONSE: u8 = 2;
+
+/// `record` is the heartbeat message: its type, the payload's length (two bytes, big-endian),
+/// the payload and at least 16 bytes of padding.
+pub fn process_heartbeat(record: &[u8]) -> Option<Vec<u8>> {
+    // hbtype = *p++; n2s(p, payload); pl = p;
+    let hbtype = record[0];
+    let payload = record[1] as usize * 256 + record[2] as usize;
+    if hbtype != TLS1_HB_REQUEST {
+        return None;
+    }
+    // *bp++ = TLS1_HB_RESPONSE; s2n(payload, bp); memcpy(bp, pl, payload);
+    let mut response = Vec::new();
+    response.push(TLS1_HB_RESPONSE);
+    response.push(record[1]);
+    response.push(record[2]);
+    response.extend_from_slice(&record[3..3 + payload]);
+    Some(response)
+}
+
+fn main() -> u8 {
+    let request = [TLS1_HB_REQUEST, 0, 1, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    match process_heartbeat(&request) {
+        Some(_response) => 0,
+        None => 1,
+    }
+}

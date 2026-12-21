@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.ledger.crate.given use get_value_out-given
+from RattleGenerated.Prelude use pos, ◌≤ℤ◌
+from Rattle.ledger.types use MAX_MONEY
+
+abbrev pub get_value_out {𝓁} : get_value_out-given {𝓁, _}
+get_value_out = record {
+  loop-n_value = λ now. (pos 0 ≤ℤ now.n_value_out) × (now.n_value_out ≤ℤ MAX_MONEY);
+}

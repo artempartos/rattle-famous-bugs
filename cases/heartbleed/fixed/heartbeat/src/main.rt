@@ -1,0 +1,38 @@
+//! Heartbleed (CVE-2014-0160), as a model of OpenSSL 1.0.1g's fix: two length checks,
+//! and a message that fails either is silently discarded, as RFC 6520 asks.
+#![total]
+
+pub const TLS1_HB_REQUEST: u8 = 1;
+pub const TLS1_HB_RESPONSE: u8 = 2;
+
+/// `record` is the heartbeat message: its type, the payload's length (two bytes, big-endian),
+/// the payload and at least 16 bytes of padding.
+pub fn process_heartbeat(record: &[u8]) -> Option<Vec<u8>> {
+    // if (1 + 2 + 16 > s->s3->rrec.length) return 0;
+    if 1 + 2 + 16 > record.len() {
+        return None;
+    }
+    let hbtype = record[0];
+    let payload = record[1] as usize * 256 + record[2] as usize;
+    // if (1 + 2 + payload + 16 > s->s3->rrec.length) return 0;
+    if 1 + 2 + payload + 16 > record.len() {
+        return None;
+    }
+    if hbtype != TLS1_HB_REQUEST {
+        return None;
+    }
+    let mut response = Vec::new();
+    response.push(TLS1_HB_RESPONSE);
+    response.push(record[1]);
+    response.push(record[2]);
+    response.extend_from_slice(&record[3..3 + payload]);
+    Some(response)
+}
+
+fn main() -> u8 {
+    let request = [TLS1_HB_REQUEST, 0, 1, 42, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    match process_heartbeat(&request) {
+        Some(_response) => 0,
+        None => 1,
+    }
+}

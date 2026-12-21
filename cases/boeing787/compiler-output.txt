@@ -1,0 +1,9 @@
+error: `tick` has goals that its tactic doesn't prove
+ --> gcu/src/main.rt:7:1
+  |
+7 | pub fn tick(uptime_cs: i32) -> i32 {
+  | ^
+    goal overflow_add-result, line 8 : InRange (int_sort i32) (args.uptime_cs +ℤ (pos 1))
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for
+      -- at `RattleIntegers.Integer.positive_part (RattleIntegers.Integer.◌+ℤ◌ known.args.uptime_cs (RattleIntegers.Integer.pos 1))` = `2147483648`

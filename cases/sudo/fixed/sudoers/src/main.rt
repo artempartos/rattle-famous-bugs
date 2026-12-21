@@ -1,0 +1,37 @@
+//! sudo "Baron Samedit" (CVE-2021-3156), as a model of the fix in commit 1f86385: a backslash is
+//! skipped only when the next byte isn't the NUL. A C string is a slice that ends in its NUL.
+
+ghost { from native.List use get_elem? };
+
+#[total]
+pub fn is_space(c: u8) -> bool {
+    c == b' ' || c == b'\t' || c == b'\n' || c == 11 || c == 12 || c == b'\r'
+}
+
+/// Copies `arg` into `user_args` at `start`, unescaping backslashes, and ends it with a space.
+/// `user_args` was sized as strlen(arg) + 1 per argument.
+pub fn unescape_arg(arg: &[u8], user_args: &mut [u8], start: usize) -> usize
+    requires nonempty { 0 < length arg.now }
+    requires terminated { get_elem? arg.now (length arg.now - 1) ≡ Some 0 }
+    requires room { start + length arg.now ≤ length user_args.old }
+{
+    let mut from = 0;
+    let mut to = start;
+    'copy: while arg[from] != 0 {
+        if arg[from] == b'\\' && arg[from + 1] != 0 && !is_space(arg[from + 1]) {
+            from += 1;
+        }
+        user_args[to] = arg[from];
+        to += 1;
+        from += 1;
+    }
+    user_args[to] = b' ';
+    to + 1
+}
+
+fn main() -> u8 {
+    let arg = [b'l', b's', 0];
+    let mut user_args = [0; 3];
+    let _ = unescape_arg(&arg, &mut user_args, 0);
+    0
+}

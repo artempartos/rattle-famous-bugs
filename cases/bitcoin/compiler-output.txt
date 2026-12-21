@@ -1,0 +1,7 @@
+error: `get_value_out` has goals that its tactic doesn't prove
+ --> ledger/src/main.rt:6:1
+  |
+6 | pub fn get_value_out(vout: &[i64]) -> Option<i64> {
+  | ^
+    given loop-n_value : get_value_out-loop-n_value → Type κ
+    goal overflow_add-n_value_out, line 12 : InRange (int_sort i64) (loop-n_value.n_value_out +ℤ in-Some.field-0.now)

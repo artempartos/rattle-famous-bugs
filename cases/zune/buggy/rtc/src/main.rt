@@ -1,0 +1,33 @@
+//! Zune 30 freeze (31 December 2008): the date conversion in Freescale's real-time clock driver, as
+//! reproduced by Make and by Scott Hanselman. On day 366 of a leap year neither branch changes `days`,
+//! so the loop never ends, and every Zune 30 froze at boot until 1 January.
+//! `#[total]` asks Rattle to prove that the function returns.
+
+#[total]
+pub fn is_leap_year(year: u32) -> bool {
+    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+}
+
+/// Converts days since 1980-01-01 (day 1) to a year and a day of that year.
+#[total]
+pub fn convert_days(total_days: u32) -> (u32, u32) {
+    let mut days = total_days;
+    let mut year: u32 = 1980;
+    while days > 365 {
+        if is_leap_year(year) {
+            if days > 366 {
+                days -= 366;
+                year += 1;
+            }
+        } else {
+            days -= 365;
+            year += 1;
+        }
+    }
+    (year, days)
+}
+
+fn main() -> u8 {
+    let (_year, _day) = convert_days(10593);
+    0
+}

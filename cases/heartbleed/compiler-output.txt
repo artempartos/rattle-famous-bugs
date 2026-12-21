@@ -1,0 +1,9 @@
+error: `process_heartbeat` has goals that its tactic doesn't prove
+  --> heartbeat/src/main.rt:11:1
+   |
+11 | pub fn process_heartbeat(record: &[u8]) -> Option<Vec<u8>> {
+   | ^
+    goal in_bounds-record, line 13 : 0 < (length args.record.now)
+    goal in_bounds-record-2, line 14 : 1 < (length args.record.now)
+    goal in_bounds-record-3, line 14 : 2 < (length args.record.now)
+    goal index-requires, line 23 : ⟦fits self slice⟧ where self = { start = 3; end = 3 + payload.result; }, slice = args.record

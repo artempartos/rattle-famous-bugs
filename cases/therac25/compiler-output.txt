@@ -1,0 +1,8 @@
+error: `set_up_test_pass` has goals that its tactic doesn't prove
+ --> therac/src/main.rt:7:1
+  |
+7 | pub fn set_up_test_pass(class3: u8) -> u8
+  | ^
+    goal overflow_add-result, line 10 : (args.class3 + 1) < (2 ^ 8)
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Prim.Native.Nat.◌<◌ (Prim.Native.Nat.◌+◌ known.args.class3 1) (Prim.Native.Nat.◌^◌ 2 8)`, at `known.args.class3` = `255`

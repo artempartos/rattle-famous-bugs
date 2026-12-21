@@ -1,0 +1,8 @@
+from RattleGenerated.Prelude use bit_xor, ℕ
+
+-- Toy stand-ins: the bug is in the control flow, not in SHA-1 or RSA.
+abbrev pub sha1 : ℕ → ℕ → ℕ → ℕ
+sha1 client_random server_random signed_params = bit_xor (bit_xor (bit_xor 0 client_random) server_random) signed_params
+
+abbrev pub sign : ℕ → ℕ → ℕ
+sign key digest = bit_xor key digest

@@ -1,0 +1,9 @@
+error: `consume_attr` has goals that its tactic doesn't prove
+ --> parser/src/main.rt:7:1
+  |
+7 | pub fn consume_attr(buf: &[u8], start: usize, eof: bool) -> usize {
+  | ^
+    given loop-p : consume_attr-loop-p → Type κ
+    goal in_bounds-buf, line 19 : loop-p.p < (length args.buf.now)
+    goal overflow_add-p-2, line 23 : (loop-p.p + 1) < (address_space target)
+      -- a `usize` may have 32 bits here, unless the crate has #![targets("x86_64-linux")]

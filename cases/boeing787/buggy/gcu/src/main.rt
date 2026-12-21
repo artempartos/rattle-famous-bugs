@@ -1,0 +1,14 @@
+//! Boeing 787 generator control units (FAA AD 2015-09-07), as a model. A software counter overflowed
+//! after 248 days of continuous power, and all four GCUs could go into failsafe mode at once. The AD gives
+//! no width or rate; a signed 32-bit count of 10 ms ticks matches: 2^31 / 100 / 86400 = 248.55 days.
+#![total]
+
+/// Called every 10 ms while the unit is powered.
+pub fn tick(uptime_cs: i32) -> i32 {
+    uptime_cs + 1
+}
+
+fn main() -> u8 {
+    let _ = tick(0);
+    0
+}

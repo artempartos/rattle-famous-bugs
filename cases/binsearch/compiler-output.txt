@@ -1,0 +1,8 @@
+error: `binary_search` has goals that its tactic doesn't prove
+ --> arrays/src/main.rt:5:1
+  |
+5 | pub fn binary_search(a: &[i32], key: i32) -> i32
+  | ^
+    given loop-low : binary_search-loop-low → Type κ
+    goal overflow_add-mid, line 11 : InRange (int_sort i32) (loop-low.low +ℤ loop-low.high)
+    goal overflow_add-result, line 21 : InRange (int_sort i32) (loop-low.low +ℤ (pos 1))

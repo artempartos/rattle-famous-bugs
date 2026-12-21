@@ -1,0 +1,10 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.arrays.crate.given use binary_search-given
+from RattleGenerated.Prelude use length, pos, ◌+ℤ◌, ◌<ℤ◌, ◌≤ℤ◌
+
+abbrev pub binary_search {𝓁} : binary_search-given {𝓁, _}
+binary_search = record {
+  loop-low = λ now. (pos 0 ≤ℤ now.low) × (now.low ≤ℤ now.high +ℤ pos 1) × (now.high <ℤ pos (length now.a.now));
+}

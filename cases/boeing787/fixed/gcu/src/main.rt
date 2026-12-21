@@ -1,0 +1,15 @@
+//! Boeing 787 generator control unit (FAA AD 2015-09-07), as a model: the counter is 64 bits wide,
+//! and the contract states how long the unit may stay powered (2^62 centiseconds, about 1.5 billion years).
+#![total]
+
+/// Called every 10 ms while the unit is powered.
+pub fn tick(uptime_cs: i64) -> i64
+    requires { uptime_cs <ℤ pos 4611686018427387904 }
+{
+    uptime_cs + 1
+}
+
+fn main() -> u8 {
+    let _ = tick(0);
+    0
+}
